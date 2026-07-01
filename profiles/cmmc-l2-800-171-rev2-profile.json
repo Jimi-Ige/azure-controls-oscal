@@ -1,0 +1,18 @@
+{
+  "profile": {
+    "uuid": "70f9f5ab-0e98-4fd1-bb9f-7c8960227f1c",
+    "metadata": {
+      "title": "CMMC Level 2 baseline (NIST SP 800-171 Rev 2)",
+      "last-modified": "2026-06-30T00:00:00Z",
+      "version": "0.1.0-draft",
+      "oscal-version": "1.0.4",
+      "remarks": "CMMC Level 2 assesses against the 110 security requirements of NIST SP 800-171 Revision 2 in full, so this profile imports the Rev 2 catalog and includes all controls (include-all). Source catalog: FATHOM5CORP/oscal (de-facto Rev 2 OSCAL serialization, branch main). Regenerate uuid before treating as final."
+    },
+    "imports": [
+      {
+        "href": "https://raw.githubusercontent.com/FATHOM5CORP/oscal/main/content/SP800-171/oscal-content/catalogs/NIST_SP-800-171_rev2_catalog.json",
+        "include-all": {}
+      }
+    ]
+  }
+}

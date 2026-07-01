@@ -1,0 +1,489 @@
+{
+  "component-definition": {
+    "uuid": "fa0fe2a6-8e35-4aef-b77f-61772dbc35b8",
+    "metadata": {
+      "title": "Azure Governance Controls - NIST SP 800-171 Component Definition",
+      "last-modified": "2026-06-30T00:00:00Z",
+      "version": "0.1.0-draft",
+      "oscal-version": "1.0.4",
+      "roles": [
+        {
+          "id": "author",
+          "title": "Author"
+        }
+      ],
+      "parties": [
+        {
+          "uuid": "29f96ab0-f196-48e5-898f-974ddf78851e",
+          "type": "person",
+          "name": "Jimi Ige",
+          "links": [
+            {
+              "href": "https://jimiige.com",
+              "rel": "homepage"
+            }
+          ]
+        }
+      ],
+      "responsible-parties": [
+        {
+          "role-id": "author",
+          "party-uuids": [
+            "29f96ab0-f196-48e5-898f-974ddf78851e"
+          ]
+        }
+      ],
+      "remarks": "Draft v0.1. Canonical decisions (see SCOPE.md): catalog = NIST SP 800-171 Revision 2 (the CMMC L2 baseline). control-id tokens were verified against the FATHOM5CORP/oscal Rev 2 catalog on branch main; all ids resolve and the 3.x.x form is the catalog's native token. source references the CMMC L2 profile (profiles/cmmc-l2-800-171-rev2-profile.json), which include-all imports the catalog. oscal-version 1.0.4 was chosen to match the Rev 2 catalog (1.0.0) and the FATHOM5 baseline profile (1.0.4) for clean resolution, rather than absolute-latest 1.1.x. Validate with NIST oscal-cli. Provenance: Defender for Cloud, Key Vault, and Azure Firewall control sets are extracted from Microsoft's official NIST SP 800-171 R2 Azure Policy regulatory compliance initiative (Azure/azure-policy) by intersecting each service's built-in policies with the initiative and unioning their control groupNames. Purview has no policy in that initiative (documented on the component). Entra ID and Sentinel are capability-mapped per the LAB template, since identity and SIEM controls are not represented as single-service Azure Policy folders. control-id descriptions are NIST Rev 2 statements."
+    },
+    "components": [
+      {
+        "uuid": "73d22769-4e09-46d4-9a27-9b912f82aa03",
+        "type": "service",
+        "title": "Microsoft Entra ID (RBAC and Privileged Identity Management)",
+        "description": "Identity and access governance for an Azure estate: role-based access control, least privilege, just-in-time privileged access via PIM, and Conditional Access enforcement.",
+        "props": [
+          {
+            "name": "version",
+            "value": "0.1.0-draft"
+          },
+          {
+            "name": "repository",
+            "ns": "https://jimiige.com/ns/oscal",
+            "value": "https://github.com/Jimi-Ige/Role-Based-Access-with-Microsoft-Entra-"
+          },
+          {
+            "name": "mapping-source",
+            "ns": "https://jimiige.com/ns/oscal",
+            "value": "capability-lab-template"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "c1cc6aaa-90f1-4830-b54d-42a6d811ce53",
+            "source": "../profiles/cmmc-l2-800-171-rev2-profile.json",
+            "description": "NIST SP 800-171 Rev 2 controls implemented by Microsoft Entra ID, satisfied within the CMMC Level 2 baseline.",
+            "implemented-requirements": [
+              {
+                "uuid": "d4270c75-af45-44ba-88a2-d39630fca80b",
+                "control-id": "3.1.1",
+                "description": "Entra ID limits system access to authorized users through account management and directory role assignment."
+              },
+              {
+                "uuid": "e0b2fa58-1ae4-45d9-9ea5-c508df88986a",
+                "control-id": "3.1.2",
+                "description": "Access is limited to the transactions and functions authorized for each role via RBAC role assignments."
+              },
+              {
+                "uuid": "f2159d9a-0f1a-4980-9006-9d8957e0548d",
+                "control-id": "3.1.5",
+                "description": "Least privilege is enforced through scoped role assignments and PIM just-in-time elevation of privileged roles."
+              },
+              {
+                "uuid": "230743ed-dac6-49e6-baee-5f27ff95c7fc",
+                "control-id": "3.5.1",
+                "description": "Users and devices are identified through Entra ID before access to systems is granted."
+              },
+              {
+                "uuid": "5568e6f6-4fdc-4579-a6f8-bb7779ff8949",
+                "control-id": "3.5.3",
+                "description": "Multifactor authentication is enforced for privileged and remote access through Conditional Access policy."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "f564b225-b59f-4fb4-b764-012073b77327",
+        "type": "service",
+        "title": "Microsoft Sentinel",
+        "description": "Cloud-native SIEM and SOAR providing audit log aggregation, detection analytics, and incident response for a CUI-aligned environment.",
+        "props": [
+          {
+            "name": "version",
+            "value": "0.1.0-draft"
+          },
+          {
+            "name": "repository",
+            "ns": "https://jimiige.com/ns/oscal",
+            "value": "https://github.com/Jimi-Ige/Microsoft-Sentinel"
+          },
+          {
+            "name": "mapping-source",
+            "ns": "https://jimiige.com/ns/oscal",
+            "value": "capability-lab-template"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "87f60f7c-b7f1-45b3-8db0-fd7b983ea1b9",
+            "source": "../profiles/cmmc-l2-800-171-rev2-profile.json",
+            "description": "NIST SP 800-171 Rev 2 controls implemented by Microsoft Sentinel, satisfied within the CMMC Level 2 baseline.",
+            "implemented-requirements": [
+              {
+                "uuid": "b36b6b1d-755b-4542-84df-95f42842f309",
+                "control-id": "3.3.1",
+                "description": "Sentinel creates and retains system audit logs by ingesting connector and resource logs into a Log Analytics workspace."
+              },
+              {
+                "uuid": "0f1542ed-c1bd-4c5b-a3bd-8b8968a6ed3e",
+                "control-id": "3.3.2",
+                "description": "Audit records are correlated to individual users and identities through ingested Entra and resource logs."
+              },
+              {
+                "uuid": "856acec5-6e8b-4d81-9602-319632bfd747",
+                "control-id": "3.6.1",
+                "description": "Analytics rules and incidents establish an operational incident-handling capability with detection and triage."
+              },
+              {
+                "uuid": "5d8bf0e5-2ff1-43e2-b349-0fb305f6909d",
+                "control-id": "3.14.6",
+                "description": "The organization monitors the environment for attacks and indicators through Sentinel detection analytics."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "2ed8b488-0802-40f4-b00f-fa1eb189e814",
+        "type": "service",
+        "title": "Microsoft Defender for Cloud",
+        "description": "Cloud security posture management with built-in NIST SP 800-171 R2 and CMMC L2 regulatory compliance assessment of live resource configuration.",
+        "props": [
+          {
+            "name": "version",
+            "value": "0.1.0-draft"
+          },
+          {
+            "name": "repository",
+            "ns": "https://jimiige.com/ns/oscal",
+            "value": "https://github.com/Jimi-Ige/Defender_For_Cloud"
+          },
+          {
+            "name": "mapping-source",
+            "ns": "https://jimiige.com/ns/oscal",
+            "value": "microsoft-800-171-r2-initiative"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "92b8806d-b1a0-4cb2-adf0-05e2b403896f",
+            "source": "../profiles/cmmc-l2-800-171-rev2-profile.json",
+            "description": "NIST SP 800-171 Rev 2 controls associated with Microsoft Defender for Cloud by Microsoft's official 800-171 R2 Azure Policy regulatory compliance initiative (24 controls). Requirement descriptions are the NIST Rev 2 control statements.",
+            "implemented-requirements": [
+              {
+                "uuid": "8b255b7c-2153-487a-af74-fb2316e443b6",
+                "control-id": "3.1.1",
+                "description": "Limit system access to authorized users, processes acting on behalf of authorized users, and devices (including other systems)."
+              },
+              {
+                "uuid": "b682c727-9d37-469f-bc16-fa1c869e221d",
+                "control-id": "3.1.2",
+                "description": "Limit system access to the types of transactions and functions that authorized users are permitted to execute."
+              },
+              {
+                "uuid": "f3a1f20d-74e7-46db-9fd6-26947bcb0f4d",
+                "control-id": "3.1.3",
+                "description": "Control the flow of CUI in accordance with approved authorizations."
+              },
+              {
+                "uuid": "f4437e38-a5d3-45c6-acc2-def741c2e310",
+                "control-id": "3.1.4",
+                "description": "Separate the duties of individuals to reduce the risk of malevolent activity without collusion."
+              },
+              {
+                "uuid": "af9fa29e-45d3-4b3f-a6cc-8c3d01d78805",
+                "control-id": "3.1.5",
+                "description": "Employ the principle of least privilege, including for specific security functions and privileged accounts."
+              },
+              {
+                "uuid": "e6ef7401-6cd0-459c-a7a9-3178a749a345",
+                "control-id": "3.3.1",
+                "description": "Create and retain system audit logs and records to the extent needed to enable the monitoring, analysis, investigation, and reporting of unlawful or unauthorized system activity."
+              },
+              {
+                "uuid": "7197c56b-c0ba-4919-8a19-cff6691ad32f",
+                "control-id": "3.3.2",
+                "description": "Ensure that the actions of individual system users can be uniquely traced to those users so they can be held accountable for their actions."
+              },
+              {
+                "uuid": "a64878aa-b56c-4620-a39c-c6a1df5d9ad0",
+                "control-id": "3.3.4",
+                "description": "Alert in the event of an audit logging process failure."
+              },
+              {
+                "uuid": "2c6d7120-0954-4bc2-8b43-6a23349e12f1",
+                "control-id": "3.3.5",
+                "description": "Correlate audit record review, analysis, and reporting processes for investigation and response to indications of unlawful, unauthorized, suspicious, or unusual activity."
+              },
+              {
+                "uuid": "672cf53f-216d-42da-91ed-ed28c2366aca",
+                "control-id": "3.4.6",
+                "description": "Employ the principle of least functionality by configuring organizational systems to provide only essential capabilities."
+              },
+              {
+                "uuid": "200ca94d-31e6-4ffb-a907-6221cafad1fa",
+                "control-id": "3.5.6",
+                "description": "Disable identifiers after a defined period of inactivity."
+              },
+              {
+                "uuid": "98b3b6d2-58a2-4389-9848-46f4f89400b7",
+                "control-id": "3.6.2",
+                "description": "Track, document, and report incidents to designated officials and/or authorities both internal and external to the organization."
+              },
+              {
+                "uuid": "1befd8f1-0b1e-49c8-bc23-ad3866b07fa1",
+                "control-id": "3.11.2",
+                "description": "Scan for vulnerabilities in organizational systems and applications periodically and when new vulnerabilities affecting those systems and applications are identified."
+              },
+              {
+                "uuid": "cff17cf4-7bfe-4778-8f20-40c2c754478a",
+                "control-id": "3.11.3",
+                "description": "Remediate vulnerabilities in accordance with risk assessments."
+              },
+              {
+                "uuid": "b08d5393-14e4-4fb0-b25d-eb5ef2275220",
+                "control-id": "3.13.1",
+                "description": "Monitor, control, and protect communications (i.e., information transmitted or received by organizational systems) at the external boundaries and key internal boundaries of organizational systems."
+              },
+              {
+                "uuid": "605d2836-03f7-40b4-ad76-26967f32db28",
+                "control-id": "3.13.2",
+                "description": "Employ architectural designs, software development techniques, and systems engineering principles that promote effective information security within organizational systems."
+              },
+              {
+                "uuid": "076da3f8-2a13-4b94-ba88-066757590780",
+                "control-id": "3.13.5",
+                "description": "Implement subnetworks for publicly accessible system components that are physically or logically separated from internal networks."
+              },
+              {
+                "uuid": "e6f534a4-ef5f-44fa-bf9b-8db5b29e2754",
+                "control-id": "3.13.6",
+                "description": "Deny network communications traffic by default and allow network communications traffic by exception (i.e., deny all, permit by exception)."
+              },
+              {
+                "uuid": "dd86545f-0f73-41d5-88e8-a282fbe93968",
+                "control-id": "3.14.1",
+                "description": "Identify, report, and correct system flaws in a timely manner."
+              },
+              {
+                "uuid": "eea78700-c745-4d55-b9e4-ec4bb69da4fe",
+                "control-id": "3.14.2",
+                "description": "Provide protection from malicious code at designated locations within organizational systems."
+              },
+              {
+                "uuid": "0c9b2f20-84b4-4ac6-bf16-3a49f42c7d37",
+                "control-id": "3.14.3",
+                "description": "Monitor system security alerts and advisories and take action in response."
+              },
+              {
+                "uuid": "b6481bfb-5f83-464c-bdd5-2ee0ceaac738",
+                "control-id": "3.14.5",
+                "description": "Perform periodic scans of organizational systems and real-time scans of files from external sources as files are downloaded, opened, or executed."
+              },
+              {
+                "uuid": "c5e7e92e-3e8e-4433-b9fc-2c53bb117cab",
+                "control-id": "3.14.6",
+                "description": "Monitor organizational systems, including inbound and outbound communications traffic, to detect attacks and indicators of potential attacks."
+              },
+              {
+                "uuid": "cc62362c-c911-42b0-9a9a-ec21f4abb3fd",
+                "control-id": "3.14.7",
+                "description": "Identify unauthorized use of organizational systems"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "48e3b5e6-cd25-4d9d-b504-ae56919c427d",
+        "type": "service",
+        "title": "Microsoft Purview",
+        "description": "Data governance, classification and labeling, DLP, and DSPM for AI.",
+        "props": [
+          {
+            "name": "version",
+            "value": "0.1.0-draft"
+          },
+          {
+            "name": "repository",
+            "ns": "https://jimiige.com/ns/oscal",
+            "value": "https://github.com/Jimi-Ige/Data-Governance-and-Compliance-with-Microsoft-Purview"
+          },
+          {
+            "name": "mapping-source",
+            "ns": "https://jimiige.com/ns/oscal",
+            "value": "none-in-initiative"
+          },
+          {
+            "name": "implementation-status",
+            "ns": "https://jimiige.com/ns/oscal",
+            "value": "not-mapped"
+          }
+        ],
+        "remarks": "Microsoft's official NIST SP 800-171 R2 Azure Policy regulatory compliance initiative contains no Purview policies, so no policy-based control mapping is asserted. Purview is relevant to data governance controls (families 3.1, 3.8, 3.13) by capability; assert specific controls only after SME validation."
+      },
+      {
+        "uuid": "e218befa-4e35-4d86-8d74-0dbeb2c79bfb",
+        "type": "service",
+        "title": "Azure Key Vault",
+        "description": "Cryptographic key and secret management with access policy and encryption enforcement.",
+        "props": [
+          {
+            "name": "version",
+            "value": "0.1.0-draft"
+          },
+          {
+            "name": "repository",
+            "ns": "https://jimiige.com/ns/oscal",
+            "value": "https://github.com/Jimi-Ige/Key-Vault-AlwaysEncrypted"
+          },
+          {
+            "name": "mapping-source",
+            "ns": "https://jimiige.com/ns/oscal",
+            "value": "microsoft-800-171-r2-initiative"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "7e17d0c2-9731-4172-85f8-f8ab6933e583",
+            "source": "../profiles/cmmc-l2-800-171-rev2-profile.json",
+            "description": "NIST SP 800-171 Rev 2 controls associated with Azure Key Vault by Microsoft's official 800-171 R2 Azure Policy regulatory compliance initiative (13 controls). Requirement descriptions are the NIST Rev 2 control statements.",
+            "implemented-requirements": [
+              {
+                "uuid": "b6998879-02d4-4e6c-9bec-29715380734b",
+                "control-id": "3.1.1",
+                "description": "Limit system access to authorized users, processes acting on behalf of authorized users, and devices (including other systems)."
+              },
+              {
+                "uuid": "675d8d8b-d37e-46d3-8a93-4a27191f14a8",
+                "control-id": "3.1.3",
+                "description": "Control the flow of CUI in accordance with approved authorizations."
+              },
+              {
+                "uuid": "426ae34a-4bdc-4235-b109-3206e778d2f5",
+                "control-id": "3.1.12",
+                "description": "Monitor and control remote access sessions."
+              },
+              {
+                "uuid": "bc0d7513-b0d9-44a9-8133-c1af70029253",
+                "control-id": "3.1.13",
+                "description": "Employ cryptographic mechanisms to protect the confidentiality of remote access sessions."
+              },
+              {
+                "uuid": "6c2fba5f-f2bc-4946-8491-70843223613f",
+                "control-id": "3.1.14",
+                "description": "Route remote access via managed access control points."
+              },
+              {
+                "uuid": "2b906fba-8c8a-4ce2-b513-07a20c800178",
+                "control-id": "3.3.1",
+                "description": "Create and retain system audit logs and records to the extent needed to enable the monitoring, analysis, investigation, and reporting of unlawful or unauthorized system activity."
+              },
+              {
+                "uuid": "9336b052-dac3-48fc-be9d-64d5e97bc375",
+                "control-id": "3.3.2",
+                "description": "Ensure that the actions of individual system users can be uniquely traced to those users so they can be held accountable for their actions."
+              },
+              {
+                "uuid": "4518fe4a-8af6-4f91-a50a-19d6188d50fd",
+                "control-id": "3.5.2",
+                "description": "Authenticate (or verify) the identities of users, processes, or devices, as a prerequisite to allowing access to organizational systems."
+              },
+              {
+                "uuid": "a5b871b4-3031-4fe6-97e3-1c73e6ea6aca",
+                "control-id": "3.8.9",
+                "description": "Protect the confidentiality of backup CUI at storage locations."
+              },
+              {
+                "uuid": "529b92af-266c-46bb-a274-a19ac7574a9e",
+                "control-id": "3.13.1",
+                "description": "Monitor, control, and protect communications (i.e., information transmitted or received by organizational systems) at the external boundaries and key internal boundaries of organizational systems."
+              },
+              {
+                "uuid": "107e1667-447d-4da1-a544-bd89aa3d99fe",
+                "control-id": "3.13.2",
+                "description": "Employ architectural designs, software development techniques, and systems engineering principles that promote effective information security within organizational systems."
+              },
+              {
+                "uuid": "b97ace34-b343-480d-85eb-6c1d633187e6",
+                "control-id": "3.13.5",
+                "description": "Implement subnetworks for publicly accessible system components that are physically or logically separated from internal networks."
+              },
+              {
+                "uuid": "e2dc60ce-a901-4b67-98c6-9e57b68eec0f",
+                "control-id": "3.13.6",
+                "description": "Deny network communications traffic by default and allow network communications traffic by exception (i.e., deny all, permit by exception)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "89dc6a53-80b2-49ef-bdae-85846288f11e",
+        "type": "service",
+        "title": "Azure Firewall",
+        "description": "Network boundary protection and controlled flow of CUI across managed interfaces.",
+        "props": [
+          {
+            "name": "version",
+            "value": "0.1.0-draft"
+          },
+          {
+            "name": "repository",
+            "ns": "https://jimiige.com/ns/oscal",
+            "value": "https://github.com/Jimi-Ige/Azure-Firewall-Install"
+          },
+          {
+            "name": "mapping-source",
+            "ns": "https://jimiige.com/ns/oscal",
+            "value": "microsoft-800-171-r2-initiative"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "b9bf5690-b976-498f-83d5-15091558d690",
+            "source": "../profiles/cmmc-l2-800-171-rev2-profile.json",
+            "description": "NIST SP 800-171 Rev 2 controls associated with Azure Firewall by Microsoft's official 800-171 R2 Azure Policy regulatory compliance initiative (7 controls). Requirement descriptions are the NIST Rev 2 control statements.",
+            "implemented-requirements": [
+              {
+                "uuid": "65e522c3-eaa6-4d70-9db7-79e12983df7c",
+                "control-id": "3.1.3",
+                "description": "Control the flow of CUI in accordance with approved authorizations."
+              },
+              {
+                "uuid": "2c05a5b6-4d3e-4ba1-ae48-167f78f1ab01",
+                "control-id": "3.13.1",
+                "description": "Monitor, control, and protect communications (i.e., information transmitted or received by organizational systems) at the external boundaries and key internal boundaries of organizational systems."
+              },
+              {
+                "uuid": "8faccf33-cf82-473c-9d0b-1433d1298c5e",
+                "control-id": "3.13.2",
+                "description": "Employ architectural designs, software development techniques, and systems engineering principles that promote effective information security within organizational systems."
+              },
+              {
+                "uuid": "d17cc8ad-1b2f-4f42-b7dd-3373a37e58d5",
+                "control-id": "3.13.5",
+                "description": "Implement subnetworks for publicly accessible system components that are physically or logically separated from internal networks."
+              },
+              {
+                "uuid": "e2f64dd9-2dba-400f-b219-0c661c888428",
+                "control-id": "3.13.6",
+                "description": "Deny network communications traffic by default and allow network communications traffic by exception (i.e., deny all, permit by exception)."
+              },
+              {
+                "uuid": "0def0ecd-7dd0-4167-a6d8-cf2c5c13b743",
+                "control-id": "3.14.6",
+                "description": "Monitor organizational systems, including inbound and outbound communications traffic, to detect attacks and indicators of potential attacks."
+              },
+              {
+                "uuid": "1e73b889-7157-4fb0-8148-d1af85071064",
+                "control-id": "3.14.7",
+                "description": "Identify unauthorized use of organizational systems"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
